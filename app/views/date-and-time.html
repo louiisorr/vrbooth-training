@@ -1,0 +1,42 @@
+{% extends "layouts/question.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block question %}
+  <h1 class="govuk-heading-l">{{ title }}</h1>
+
+  {{ govukInput({
+    id: "booking-date",
+    name: "booking-date",
+    type: "date",
+    label: { text: "Date", classes: "govuk-label--m" },
+    hint: { text: "You can book up to 14 days in advance." },
+    value: data['booking-date'],
+    errorMessage: { text: errors['booking-date'] } if errors['booking-date']
+  }) }}
+
+  {% set warningHtml %}
+    {{ govukWarningText({
+      text: "The 17:30 slot is in high demand.",
+      iconFallbackText: "Warning"
+    }) }}
+  {% endset %}
+
+  {% set options = [] %}
+  {% for time in times %}
+    {% set option = { value: time, text: time, checked: data['booking-time'] == time } %}
+    {% if time == "17:30" %}
+      {% set option = { value: time, text: time, checked: data['booking-time'] == time, conditional: { html: warningHtml } } %}
+    {% endif %}
+    {% set options = (options.push(option), options) %}
+  {% endfor %}
+
+  {{ govukRadios({
+    name: "booking-time",
+    fieldset: { legend: { text: "Time", classes: "govuk-fieldset__legend--m" } },
+    errorMessage: { text: errors['booking-time'] } if errors['booking-time'],
+    items: options
+  }) }}
+{% endblock %}

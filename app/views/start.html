@@ -1,0 +1,32 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
+
+      <p class="govuk-body">Use this service to book a virtual reality booth at a participating library.</p>
+
+      {{ govukButton({
+        text: "Start now",
+        href: "/age-eligibility",
+        isStartButton: true
+      }) }}
+
+      <h2 class="govuk-heading-m">Before you start</h2>
+      <p class="govuk-body">You must be 13 or older. If you are aged 13 to 15, you must bring an adult with you.</p>
+      <p class="govuk-body">You will need an email address. If you want a text reminder, you will also need a mobile phone number.</p>
+    </div>
+  </div>
+{% endblock %}

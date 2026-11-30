@@ -1,0 +1,17 @@
+{% extends "layouts/question.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% block question %}
+  {% set options = [] %}
+  {% for library in libraries %}
+    {% set options = (options.push({ value: library, text: library, checked: data.library == library }), options) %}
+  {% endfor %}
+
+  {{ govukRadios({
+    name: "library",
+    fieldset: { legend: { text: title, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+    errorMessage: { text: errors.library } if errors.library,
+    items: options
+  }) }}
+{% endblock %}

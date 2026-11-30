@@ -1,0 +1,51 @@
+{% extends "layouts/question.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% block question %}
+  <h1 class="govuk-heading-l">{{ title }}</h1>
+
+  {{ govukInput({
+    label: { text: "Full name" },
+    id: "full-name",
+    name: "full-name",
+    autocomplete: "name",
+    spellcheck: false,
+    value: data['full-name'],
+    errorMessage: { text: errors['full-name'] } if errors['full-name']
+  }) }}
+
+  {{ govukInput({
+    label: { text: "Email address" },
+    id: "email",
+    name: "email",
+    type: "email",
+    autocomplete: "email",
+    spellcheck: false,
+    value: data.email,
+    errorMessage: { text: errors.email } if errors.email
+  }) }}
+
+  {% set mobileHtml %}
+    {{ govukInput({
+      label: { text: "Mobile phone number" },
+      id: "mobile-number",
+      name: "mobile-number",
+      type: "tel",
+      autocomplete: "tel",
+      value: data['mobile-number'],
+      errorMessage: { text: errors['mobile-number'] } if errors['mobile-number']
+    }) }}
+  {% endset %}
+
+  {{ govukRadios({
+    name: "text-reminder",
+    fieldset: { legend: { text: "Do you want a text reminder?", classes: "govuk-fieldset__legend--m" } },
+    errorMessage: { text: errors['text-reminder'] } if errors['text-reminder'],
+    items: [
+      { value: "yes", text: "Yes", checked: data['text-reminder'] == "yes", conditional: { html: mobileHtml } },
+      { value: "no", text: "No", checked: data['text-reminder'] == "no" }
+    ]
+  }) }}
+{% endblock %}

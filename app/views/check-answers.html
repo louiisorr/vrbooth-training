@@ -1,0 +1,35 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/contact-details" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Check your answers</h1>
+
+      {% if data.adultRequired %}
+        {{ govukWarningText({
+          text: "You must bring an adult with you to your booking.",
+          iconFallbackText: "Warning"
+        }) }}
+      {% endif %}
+
+      {{ govukSummaryList({ rows: rows }) }}
+
+      <form action="/confirmation" method="post">
+        {{ govukButton({ text: "Confirm booking", preventDoubleClick: true }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

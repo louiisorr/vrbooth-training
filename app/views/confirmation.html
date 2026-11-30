@@ -1,0 +1,40 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% block pageTitle %}
+  Booking complete – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/check-answers" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set bookingDetails %}
+        {{ data.library }}<br>{{ bookingDate }} at {{ data['booking-time'] }}
+      {% endset %}
+      {{ govukPanel({ titleText: "Booking complete", html: bookingDetails }) }}
+
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">Go to the library at the date and time you booked.</p>
+
+      {% if data.adultRequired %}
+        <p class="govuk-body">You must bring an adult with you.</p>
+      {% endif %}
+
+      {% if data['access-needs'] == "yes" and data['access-options'].length %}
+        {{ govukSummaryList({
+          rows: [{
+            key: { text: "Access arrangements" },
+            value: { text: data['access-options'] | join(", ") }
+          }]
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

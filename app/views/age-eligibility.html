@@ -1,0 +1,21 @@
+{% extends "layouts/question.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% set title = "How old are you?" %}
+{% set formAction = "/age-eligibility" %}
+{% set backHref = "/check-answers" if editing else "/start" %}
+{% set errorList = [{ text: ageError, href: "#age" }] if ageError else [] %}
+
+{% block question %}
+  {{ govukInput({
+    label: { text: title, classes: "govuk-label--l", isPageHeading: true },
+    classes: "govuk-input--width-3",
+    id: "age",
+    name: "age",
+    value: age,
+    inputmode: "numeric",
+    spellcheck: false,
+    errorMessage: { text: ageError } if ageError
+  }) }}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "layouts/question.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% block question %}
+  {% set options = [] %}
+  {% for option in accessOptions %}
+    {% set options = (options.push({ value: option, text: option, checked: option in (data['access-options'] or []) }), options) %}
+  {% endfor %}
+
+  {% set optionsHtml %}
+    {{ govukCheckboxes({
+      name: "access-options",
+      fieldset: { legend: { text: "What access arrangements do you need?", classes: "govuk-fieldset__legend--s" } },
+      hint: { text: "Select all that apply." },
+      items: options
+    }) }}
+  {% endset %}
+
+  {{ govukRadios({
+    name: "access-needs",
+    fieldset: { legend: { text: title, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+    errorMessage: { text: errors['access-needs'] } if errors['access-needs'],
+    items: [
+      { value: "yes", text: "Yes", checked: data['access-needs'] == "yes", conditional: { html: optionsHtml } },
+      { value: "no", text: "No", checked: data['access-needs'] == "no" }
+    ]
+  }) }}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block pageTitle %}
+  You cannot book a virtual reality booth – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/age-eligibility" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">You cannot book a virtual reality booth</h1>
+      <p class="govuk-body">You must be 13 or older to book a virtual reality booth.</p>
+    </div>
+  </div>
+{% endblock %}
